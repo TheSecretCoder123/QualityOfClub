@@ -4270,7 +4270,7 @@ One of mods you are using is using an old version of SDK. It will work for now b
   }
 
   // package.json
-  var version2 = "1.1.0";
+  var version2 = "1.1.1";
 
   // src/constants.ts
   var MOD_NAME = "Quality of Club";
