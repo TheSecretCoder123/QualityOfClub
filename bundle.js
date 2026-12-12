@@ -4485,6 +4485,20 @@ One of mods you are using is using an old version of SDK. It will work for now b
   var dividerElement = null;
   var isDragging = false;
   var ACTIVE_CLASS = "qoc-resizer-active";
+  var lastLayout = null;
+  var MAX_CHARACTER_ROWS = 4;
+  function chooseCharacterLayout(count, viewWidth) {
+    if (count <= 1) return { rows: 1, perRow: 1, space: viewWidth / 2, zoom: 1 };
+    let best = null;
+    for (let rows = 1; rows <= Math.min(MAX_CHARACTER_ROWS, count); rows++) {
+      const perRow = Math.ceil(count / rows);
+      if (Math.ceil(count / perRow) !== rows) continue;
+      const space = viewWidth / perRow;
+      const zoom = Math.min(1, space / (rows === 1 ? 380 : 400), 1 / rows);
+      if (!best || zoom > best.zoom + 1e-3) best = { rows, perRow, space, zoom };
+    }
+    return best;
+  }
   function hasNativeSplit() {
     return typeof ChatRoomMapViewSetSplitPosition === "function" && typeof ChatRoomMapViewSplitPosition === "number";
   }
@@ -4730,32 +4744,15 @@ One of mods you are using is using an old version of SDK. It will work for now b
       if (charCount === 0) return;
       const viewWidth = getGraphicWidth();
       const viewHeight = typeof ChatRoomCharacterViewHeight !== "undefined" ? ChatRoomCharacterViewHeight : 1e3;
-      let targetZoom;
-      let Space;
-      let startX;
-      if (charCount === 1) {
-        targetZoom = 1;
-        Space = viewWidth / 2;
-        startX = (viewWidth - 500 * targetZoom) / 2;
-      } else {
-        Space = viewWidth / charCount;
-        targetZoom = Math.min(1, Math.max(0.35, Space / 380));
-        const totalVisualWidth = (charCount - 1) * Space + 500 * targetZoom;
-        if (totalVisualWidth > viewWidth) {
-          Space = (viewWidth - 500 * targetZoom) / (charCount - 1);
-          startX = 0;
-        } else {
-          startX = (viewWidth - totalVisualWidth) / 2;
-        }
-      }
+      const target = chooseCharacterLayout(charCount, viewWidth);
       let weight = typeof ChatRoomCharacterViewSlideWeight !== "undefined" ? ChatRoomCharacterViewSlideWeight : 9;
       const frametimeAdjustment = typeof TimerRunInterval !== "undefined" ? TimerRunInterval / (1e3 / 30) : 1;
       if (ChatRoomCharacterViewInitialize || !(Player.GraphicsSettings && Player.GraphicsSettings.SmoothZoom)) {
         ChatRoomCharacterViewInitialize = false;
         weight = 0;
       }
-      const zoomFrameStep = (current) => (current * weight + targetZoom) / (weight + 1);
-      let zoom = typeof ChatRoomCharacterViewZoom !== "undefined" ? ChatRoomCharacterViewZoom : targetZoom;
+      const zoomFrameStep = (current) => (current * weight + target.zoom) / (weight + 1);
+      let zoom = typeof ChatRoomCharacterViewZoom !== "undefined" ? ChatRoomCharacterViewZoom : target.zoom;
       for (let i = 0; i < frametimeAdjustment; i++) {
         const nextZoom = zoomFrameStep(zoom);
         if (weight === 0) {
@@ -4770,17 +4767,23 @@ One of mods you are using is using an old version of SDK. It will work for now b
         }
       }
       ChatRoomCharacterViewZoom = zoom;
-      const Y = Math.max(0, viewHeight * (1 - zoom) / 2);
+      const rowHeight = viewHeight * zoom;
+      const top = Math.max(0, (viewHeight - target.rows * rowHeight) / 2);
+      const slotOffset = (target.space - 500 * zoom) / 2;
+      lastLayout = { rows: target.rows, perRow: target.perRow, top, rowHeight, viewWidth };
       for (let C = 0; C < charCount; C++) {
-        const CharX = startX + C * Space;
-        const CharY = Y;
-        if (callback(C, CharX, CharY, Space, zoom)) break;
+        const row = Math.floor(C / target.perRow);
+        const col = C % target.perRow;
+        const inRow = Math.min(target.perRow, charCount - row * target.perRow);
+        const rowStart = (viewWidth - inRow * target.space) / 2;
+        const CharX = rowStart + slotOffset + col * target.space;
+        const CharY = top + row * rowHeight;
+        if (callback(C, CharX, CharY, target.space, zoom)) break;
       }
     });
     hookFunction("ChatRoomCharacterViewDraw", HookPriority.OVERRIDE_BEHAVIOR, (args, next) => {
       if (!modStorage.chatResizer.enabled) return next(args);
       const backgroundURL = DrawGetBackgroundURL(false);
-      const viewWidth = getGraphicWidth();
       const viewHeight = typeof ChatRoomCharacterViewHeight !== "undefined" ? ChatRoomCharacterViewHeight : 1e3;
       const opts = {
         inverted: Player.GraphicsSettings?.InvertRoom && Player.IsInverted(),
@@ -4789,11 +4792,11 @@ One of mods you are using is using an old version of SDK. It will work for now b
         tints: typeof Player.GetTints === "function" ? Player.GetTints() : [],
         sizeMode: ChatRoomData?.Custom?.SizeMode
       };
-      if (backgroundURL) {
-        const bgRect = RectMakeRect(0, 0, viewWidth, viewHeight);
-        DrawRoomBackground(backgroundURL, bgRect, opts);
-      }
       ChatRoomCharacterViewLoopCharacters((charIdx, charX, charY, _space, roomZoom) => {
+        if (backgroundURL && lastLayout && charIdx % lastLayout.perRow === 0) {
+          const bgRect = lastLayout.rows === 1 ? RectMakeRect(0, 0, lastLayout.viewWidth, viewHeight) : RectMakeRect(0, lastLayout.top + charIdx / lastLayout.perRow * lastLayout.rowHeight, lastLayout.viewWidth, lastLayout.rowHeight);
+          DrawRoomBackground(backgroundURL, bgRect, opts);
+        }
         if (ChatRoomCharacterDrawlist && ChatRoomCharacterDrawlist[charIdx]) {
           DrawCharacter(ChatRoomCharacterDrawlist[charIdx], charX, charY, roomZoom);
           DrawStatus(ChatRoomCharacterDrawlist[charIdx], charX, charY, roomZoom);
