@@ -4276,7 +4276,7 @@ One of mods you are using is using an old version of SDK. It will work for now b
   var MOD_NAME = "Quality of Club";
   var MOD_FULL_NAME = "Quality of Club (QoC)";
   var MOD_KEY = "QoC";
-  var MOD_REPOSITORY = "https://github.com/GeneralKakyoin/QualityOfClub";
+  var MOD_REPOSITORY = "https://github.com/TheSecretCoder123/QualityOfClub";
   var STORAGE_KEY = "QOC_SETTINGS";
   var CANVAS_WIDTH = 2e3;
   var CANVAS_HEIGHT = 1e3;
