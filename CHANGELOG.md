@@ -2,6 +2,11 @@
 
 Changes in this fork relative to [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub).
 
+## 1.1.1 (December 2026)
+
+### Changed
+- **Chat Window Resizer layout.** The resizer used to put every character on one line, so a busy room shrank everyone (ten characters at a 70% split were drawn at about a third of full size). It now tries one to four rows and uses whichever draws the characters largest: a busy room gets rows like Bondage Club's own two rows of five, and a quiet room gets one larger row. A shorter last row is centred, and each row gets its own background strip, as Bondage Club draws it.
+
 ## 1.1.0 (December 2026)
 
 First release of the maintained fork. Based on the original v1.0.21.
