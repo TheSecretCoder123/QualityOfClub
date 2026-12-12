@@ -2,7 +2,7 @@ export const MOD_NAME = "Quality of Club";
 export const MOD_FULL_NAME = "Quality of Club (QoC)";
 export const MOD_KEY = "QoC";
 export const MOD_VERSION = "1.0.0";
-export const MOD_REPOSITORY = "https://github.com/GeneralKakyoin/QualityOfClub";
+export const MOD_REPOSITORY = "https://github.com/TheSecretCoder123/QualityOfClub";
 
 export const STORAGE_KEY = "QOC_SETTINGS";
 
