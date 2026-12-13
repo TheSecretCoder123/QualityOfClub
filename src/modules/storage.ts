@@ -1,4 +1,4 @@
-import { DEFAULT_SPLIT_PERCENT, STORAGE_KEY, EXTENSION_SETTINGS_KEY } from "src/constants";
+import { DEFAULT_SPLIT_PERCENT, DEFAULT_CHAT_FONT_SIZE, STORAGE_KEY, EXTENSION_SETTINGS_KEY } from "src/constants";
 import { version } from "../../package.json";
 
 declare const LZString: any;
@@ -99,6 +99,7 @@ export interface QoCSettings {
         enabled: boolean;
         splitPercent: number; // 50 to 80 (graphic view percentage of canvas)
         showDivider: boolean; // whether to show the in-room drag handle
+        fontSize?: number; // index into CHAT_FONT_SIZES; 3 = the game's own size
     };
     authority: AuthorityData;
     inspector: {
@@ -127,7 +128,8 @@ const DEFAULT_SETTINGS: QoCSettings = {
     chatResizer: {
         enabled: false,
         splitPercent: DEFAULT_SPLIT_PERCENT,
-        showDivider: true
+        showDivider: true,
+        fontSize: DEFAULT_CHAT_FONT_SIZE
     },
     authority: {
         owners: [],
