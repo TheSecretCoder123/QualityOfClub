@@ -4283,6 +4283,7 @@ One of mods you are using is using an old version of SDK. It will work for now b
   var DEFAULT_SPLIT_PERCENT = 50;
   var MIN_SPLIT_PERCENT = 50;
   var MAX_SPLIT_PERCENT = 80;
+  var DEFAULT_CHAT_FONT_SIZE = 3;
   var PROFILE_BUTTON_POSITION = [1700, 790, 90, 90];
   var EXTENSION_SETTINGS_KEY = "QOC";
 
@@ -4321,7 +4322,8 @@ One of mods you are using is using an old version of SDK. It will work for now b
     chatResizer: {
       enabled: false,
       splitPercent: DEFAULT_SPLIT_PERCENT,
-      showDivider: true
+      showDivider: true,
+      fontSize: DEFAULT_CHAT_FONT_SIZE
     },
     authority: {
       owners: [],
