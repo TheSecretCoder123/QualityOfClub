@@ -1,8 +1,8 @@
 # Quality of Club (QoC)
 
-A quality-of-life extension for **Bondage Club**, built with TypeScript, `esbuild` and `zois-core`.
+A quality-of-life extension for the **BC** browser game, built with TypeScript, `esbuild` and `zois-core`.
 
-> **This is a maintained fork** of [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub), which has had no updates since v1.0.21 (October 2026). It keeps QoC working on current Bondage Club releases (R134 and later). Changes are offered back to the original as pull requests. See [CHANGELOG.md](CHANGELOG.md) for what differs.
+> **This is a maintained fork** of [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub), which has had no updates since v1.0.21 (October 2026). It keeps QoC working on current game releases (R134 and later). Changes are offered back to the original as pull requests. See [CHANGELOG.md](CHANGELOG.md) for what differs.
 
 ---
 
@@ -15,8 +15,8 @@ Load **one** copy of QoC only. The original and this fork register under the sam
   ```
   https://thesecretcoder123.github.io/QualityOfClub/bundle.js
   ```
-- **Bookmarklet:** create a bookmark whose URL is the contents of [`qoc.bookmark.js`](qoc.bookmark.js), then click it while on Bondage Club.
-- **Console:** on Bondage Club, open the browser console and run:
+- **Bookmarklet:** create a bookmark whose URL is the contents of [`qoc.bookmark.js`](qoc.bookmark.js), then click it while in the game.
+- **Console:** in the game, open the browser console and run:
   ```javascript
   let s = document.createElement("script");
   s.src = "https://thesecretcoder123.github.io/QualityOfClub/bundle.js";
@@ -25,7 +25,7 @@ Load **one** copy of QoC only. The original and this fork register under the sam
 
 ### Switching from the original
 
-Your settings carry over. QoC stores them on your Bondage Club account under `ExtensionSettings.QOC`, and this fork uses the same key and mod name, so rules, roles and preferences are picked up as they are.
+Your settings carry over. QoC stores them on your game account under `ExtensionSettings.QOC`, and this fork uses the same key and mod name, so rules, roles and preferences are picked up as they are.
 
 ---
 
@@ -40,7 +40,7 @@ Your settings carry over. QoC stores them on your Bondage Club account under `Ex
 - **Remediation:** missing mandatory addons can be loaded silently, after a prompt, or not at all, and violations can trigger a toast, a room warning, a lockout overlay or leaving the room.
 - **Authority and roles:** BCX-style owners and mistresses, with per-action permission levels.
 - **Consent first:** you choose who may view or change your settings, from owner only to anyone in the room, or nobody.
-- **Server persistence:** settings are saved to your Bondage Club account, so they follow you across browsers and devices.
+- **Server persistence:** settings are saved to your game account, so they follow you across browsers and devices.
 
 ### Chat window resizer and text size
 
