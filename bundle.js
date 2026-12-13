@@ -11994,15 +11994,6 @@ You will lose the ability to modify or reclaim this permission yourself \u2014 o
         }
         return ret;
       });
-      hookFunction("Relog", HookPriority.ADD_BEHAVIOR, (args, next) => {
-        const ret = next(args);
-        try {
-          loadStorage();
-        } catch (e) {
-          console.error(`[${MOD_NAME}] Error resetting data on Relog:`, e);
-        }
-        return ret;
-      });
       console.log(`%c[${MOD_NAME}] v${version2} loaded successfully!`, "color: #3a7bd5; font-weight: bold; font-size: 13px;");
       try {
         toastsManager.success({
