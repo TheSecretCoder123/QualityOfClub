@@ -4565,6 +4565,7 @@ One of mods you are using is using an old version of SDK. It will work for now b
     }
     updateActiveClass();
     updateDividerPosition();
+    watchTopMenu();
   }
   function setDividerHidden() {
     if (dividerElement && dividerElement.style.display !== "none") dividerElement.style.display = "none";
@@ -4671,18 +4672,42 @@ One of mods you are using is using an old version of SDK. It will work for now b
     });
     document.body.appendChild(dividerElement);
   }
+  var observedTopMenu = null;
+  var lastTopMenuHeight = -1;
+  var topMenuObserver = typeof ResizeObserver === "function" ? new ResizeObserver((entries) => {
+    const height = Math.round(entries[entries.length - 1].contentRect.height);
+    if (height === lastTopMenuHeight) return;
+    lastTopMenuHeight = height;
+    const chatInput = document.getElementById("InputChat");
+    if (chatInput && typeof ChatRoomInputResize === "function") {
+      try {
+        ChatRoomInputResize(chatInput);
+      } catch (_) {
+      }
+    }
+  }) : null;
+  function watchTopMenu() {
+    const menu = document.getElementById("chat-room-top-menu");
+    if (!topMenuObserver || !menu || menu === observedTopMenu) return;
+    if (observedTopMenu) topMenuObserver.unobserve(observedTopMenu);
+    observedTopMenu = menu;
+    lastTopMenuHeight = -1;
+    topMenuObserver.observe(menu);
+  }
   function initChatResizer() {
     const native = hasNativeSplit();
     const styleEl = document.createElement("style");
     styleEl.id = "qoc-resizer-styles";
     styleEl.innerHTML = `
         body.${ACTIVE_CLASS} #chat-room-top-menu {
-            flex-wrap: wrap !important;
-            overflow-x: hidden !important;
+            flex-wrap: wrap;
+            height: auto;
+            min-height: 2em;
+            row-gap: var(--gap-size);
         }
         body.${ACTIVE_CLASS} .chat-room-top-menu-btn {
-            min-width: 2.2em !important;
-            padding: 2px 4px !important;
+            height: 2em;
+            min-width: 2.2em;
         }
         body.${ACTIVE_CLASS} #chat-room-buttons {
             gap: 2px !important;
