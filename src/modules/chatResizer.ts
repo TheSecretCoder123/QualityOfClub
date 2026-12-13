@@ -1,4 +1,4 @@
-import { CANVAS_WIDTH, CANVAS_HEIGHT, DEFAULT_SPLIT_PERCENT, MIN_SPLIT_PERCENT, MAX_SPLIT_PERCENT } from "src/constants";
+import { CANVAS_WIDTH, CANVAS_HEIGHT, DEFAULT_SPLIT_PERCENT, MIN_SPLIT_PERCENT, MAX_SPLIT_PERCENT, CHAT_FONT_SIZES, DEFAULT_CHAT_FONT_SIZE } from "src/constants";
 import { modStorage, saveStorage } from "./storage";
 import { hookFunction, HookPriority } from "zois-core/mod-sdk";
 
@@ -6,6 +6,38 @@ let dividerElement: HTMLDivElement | null = null;
 let isDragging = false;
 
 const ACTIVE_CLASS = "qoc-resizer-active";
+const FONT_CLASS = "qoc-chat-font";
+
+/** The chosen chat text size, as an index into CHAT_FONT_SIZES */
+export function getChatFontSize(): number {
+    const i = modStorage.chatResizer.fontSize;
+    return typeof i === "number" && i >= 0 && i < CHAT_FONT_SIZES.length ? Math.round(i) : DEFAULT_CHAT_FONT_SIZE;
+}
+
+/**
+ * Scales the chat log and the chat input by the chosen size. BC gives the log no font size of its own and sizes
+ * every message style in em, so scaling the log scales all chat text in proportion. Nothing is applied at the
+ * game's own size, so other mods' styles are left alone.
+ */
+export function applyChatFontSize(): void {
+    const scale = CHAT_FONT_SIZES[getChatFontSize()].scale;
+    document.documentElement.style.setProperty("--qoc-chat-font-scale", String(scale));
+    document.body?.classList.toggle(FONT_CLASS, scale !== 1);
+    // The input box changes height with its font, so let BC re-measure the chat log
+    const chatInput = document.getElementById("InputChat");
+    if (chatInput && typeof ChatRoomInputResize === "function") {
+        try {
+            ChatRoomInputResize(chatInput as HTMLTextAreaElement);
+        } catch (_) {}
+    }
+}
+
+/** Sets the chat text size (an index into CHAT_FONT_SIZES) and applies it */
+export function setChatFontSize(index: number, persist: boolean = true): void {
+    modStorage.chatResizer.fontSize = Math.max(0, Math.min(CHAT_FONT_SIZES.length - 1, Math.round(index)));
+    if (persist) saveStorage();
+    applyChatFontSize();
+}
 
 interface CharacterLayout {
     rows: number;
@@ -136,6 +168,7 @@ export function applyChatDimensions(): void {
     updateActiveClass();
     updateDividerPosition();
     watchTopMenu();
+    applyChatFontSize();
 }
 
 function setDividerHidden(): void {
@@ -326,8 +359,9 @@ export function initChatResizer(): void {
             gap: 2px !important;
             padding: 2px !important;
         }
-        body.${ACTIVE_CLASS} #InputChat {
-            font-size: 0.95em;
+        body.${FONT_CLASS} #TextAreaChatLog,
+        body.${FONT_CLASS} #InputChat {
+            font-size: calc(var(--qoc-chat-font-scale, 1) * 1em);
         }
     `;
     document.head.appendChild(styleEl);
