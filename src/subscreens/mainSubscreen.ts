@@ -1,9 +1,8 @@
 import { BaseSubscreen, setSubscreen, setPosition, getRelativeWidth, getRelativeHeight } from "zois-core/ui";
-import { Bug, CodeXml, createElement, GitPullRequest, Lock, Search, ShieldCheck, Sliders } from "lucide";
+import { Bug, CodeXml, createElement, GitPullRequest, Lock, Search, ShieldCheck } from "lucide";
 import { version } from "../../package.json";
-import { MOD_NAME, MOD_REPOSITORY } from "src/constants";
+import { MOD_NAME, MOD_REPOSITORY, BETTER_CHAT_REPOSITORY } from "src/constants";
 import { syncStorage, modStorage, ACCESS_LEVEL_NAMES, AccessLevel } from "modules/storage";
-import { ChatResizerSubscreen } from "./chatResizerSubscreen";
 import { AuthoritySubscreen } from "./authoritySubscreen";
 import { InspectorSubscreen } from "./inspectorSubscreen";
 import { getLoadedMods } from "modules/modDetection";
@@ -63,11 +62,6 @@ export class MainSubscreen extends BaseSubscreen {
         // Navigation Menu Buttons (Left Column, exactly like BCC)
         const menuItems = [
             {
-                name: "Chat Window Resizer",
-                icon: createElement(Sliders),
-                subscreen: () => new ChatResizerSubscreen()
-            },
-            {
                 name: "Authority & Roles",
                 icon: createElement(ShieldCheck),
                 subscreen: () => new AuthoritySubscreen()
@@ -119,7 +113,7 @@ export class MainSubscreen extends BaseSubscreen {
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 0.6em;">
                 <span style="color: #90a4ae;">Chat Resizer:</span>
-                <b style="color: ${modStorage.chatResizer.enabled ? '#81c784' : '#ef5350'};">${modStorage.chatResizer.enabled ? 'Enabled (' + modStorage.chatResizer.splitPercent + '%)' : 'Disabled (Off)'}</b>
+                <a href="${BETTER_CHAT_REPOSITORY}" target="_blank" rel="noopener noreferrer" style="color: #64b5f6; font-weight: bold;">Moved to Better Chat</a>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 0.6em;">
                 <span style="color: #90a4ae;">Authority Roles:</span>
