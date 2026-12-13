@@ -1,7 +1,7 @@
 import { BaseSubscreen, setSubscreen } from "zois-core/ui";
 import { modStorage, saveStorage } from "modules/storage";
-import { applyChatDimensions, setSplitPercent } from "modules/chatResizer";
-import { DEFAULT_SPLIT_PERCENT, MIN_SPLIT_PERCENT, MAX_SPLIT_PERCENT } from "src/constants";
+import { applyChatDimensions, setSplitPercent, getChatFontSize, setChatFontSize } from "modules/chatResizer";
+import { DEFAULT_SPLIT_PERCENT, MIN_SPLIT_PERCENT, MAX_SPLIT_PERCENT, CHAT_FONT_SIZES } from "src/constants";
 import { MainSubscreen } from "./mainSubscreen";
 
 export class ChatResizerSubscreen extends BaseSubscreen {
@@ -261,6 +261,85 @@ export class ChatResizerSubscreen extends BaseSubscreen {
         });
         presetsCard.appendChild(presetsGrid);
         body.appendChild(presetsCard);
+
+        // Card 4: Chat Text Size
+        const fontCard = this.createCardElement("🔤 Chat Text Size", "Size of chat messages and the typing box. Large is the game's own size, and this works whether or not the resizer is on:");
+        const currentFont = getChatFontSize();
+
+        const fontContainer = document.createElement("div");
+        fontContainer.style.cssText = `
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 14px;
+            padding: 8px 0 0 0;
+        `;
+
+        const fontSliderColumn = document.createElement("div");
+        fontSliderColumn.style.cssText = `
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        `;
+
+        const fontSlider = document.createElement("input");
+        fontSlider.type = "range";
+        fontSlider.min = "0";
+        fontSlider.max = `${CHAT_FONT_SIZES.length - 1}`;
+        fontSlider.step = "1";
+        fontSlider.value = `${currentFont}`;
+        fontSlider.style.cssText = `
+            width: 100%;
+            height: 10px;
+            cursor: pointer;
+            accent-color: #2196f3;
+            border-radius: 5px;
+            margin: 0;
+        `;
+
+        // A label under each step of the slider
+        const fontTicks = document.createElement("div");
+        fontTicks.style.cssText = `
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #8fa0b5;
+        `;
+        CHAT_FONT_SIZES.forEach((size, i) => {
+            const tick = document.createElement("span");
+            tick.textContent = size.label.replace(" (game default)", "");
+            tick.style.cssText = `flex: 1; text-align: ${i === 0 ? "left" : i === CHAT_FONT_SIZES.length - 1 ? "right" : "center"};`;
+            fontTicks.appendChild(tick);
+        });
+
+        const fontLabel = document.createElement("div");
+        fontLabel.style.cssText = `
+            min-width: 240px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #64b5f6;
+            text-align: right;
+            padding-right: 8px;
+        `;
+        fontLabel.textContent = CHAT_FONT_SIZES[currentFont].label;
+
+        fontSlider.addEventListener("input", () => {
+            const i = Number(fontSlider.value);
+            fontLabel.textContent = CHAT_FONT_SIZES[i].label;
+            setChatFontSize(i, false);
+        });
+        // Save once the slider is released
+        fontSlider.addEventListener("change", () => {
+            setChatFontSize(Number(fontSlider.value));
+        });
+
+        fontSliderColumn.appendChild(fontSlider);
+        fontSliderColumn.appendChild(fontTicks);
+        fontContainer.appendChild(fontSliderColumn);
+        fontContainer.appendChild(fontLabel);
+        fontCard.appendChild(fontContainer);
+        body.appendChild(fontCard);
 
         // Footer Tip
         const tip = document.createElement("div");
