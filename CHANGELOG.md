@@ -2,6 +2,13 @@
 
 Changes in this fork relative to [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub).
 
+## 1.1.2 (December 2026)
+
+### Fixed
+- **Chat room top menu (Chat Window Resizer).** With a narrow chat, the resizer wrapped the menu onto a second row inside Bondage Club's fixed one-row height, which gave it a scrollbar. The menu now grows to a second row when it needs to, each button keeps Bondage Club's height, and the chat log is re-measured so it starts below the menu.
+- **"Function Relog to be patched not found" error on load.** QoC hooked a game function that does not exist, which also stopped its "loaded" message and toast from appearing. The hook is removed: relogging goes through `LoginResponse`, which QoC already hooks to reload settings.
+- **Settings page layout.** The "Current System Overview" card was positioned with CSS variables that are never set, so it did not appear. It is now placed like the other controls and follows window resizes. The Source Code and Report Issues buttons no longer clip their text and no longer overlap the version box.
+
 ## 1.1.1 (December 2026)
 
 ### Changed
@@ -27,6 +34,3 @@ First release of the maintained fork. Based on the original v1.0.21.
 - `bc-stubs` updated from 132.0.0 to 134.0.0 (type definitions only).
 - The userscript, bookmarklet and GitHub Pages build load from this fork. The userscript is named "Quality of Club (TheSecretCoder123 fork)" so userscript managers keep it separate from the original.
 - The mod's repository link points to this fork.
-
-### Known issues
-- `index.ts` hooks a game function `Relog` that does not exist, which logs a "Function Relog to be patched not found" error on load. It has no other effect.
