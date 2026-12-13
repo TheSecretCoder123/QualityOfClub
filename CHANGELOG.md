@@ -2,6 +2,14 @@
 
 Changes in this fork relative to [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub).
 
+## 1.2.0 (December 2026)
+
+### Added
+- **Chat text size.** A five-step slider under **Chat Window Resizer** (Very Small, Small, Medium, Large, Very Large) scales the chat messages and the typing box. Large is the game's own size and adds no styling; the other steps are 0.6x, 0.72x, 0.85x and 1.2x of whichever size is chosen in Bondage Club's own chat settings. Every kind of message stays in proportion, the chat log is re-measured as the typing box changes height, and it works whether or not the split resizer is on. Saved per device.
+
+### Changed
+- The resizer no longer shrinks the typing box's font to 0.95x while it is on; the chat text size setting covers this.
+
 ## 1.1.2 (December 2026)
 
 ### Fixed
