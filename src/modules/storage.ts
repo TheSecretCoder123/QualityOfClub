@@ -1,4 +1,4 @@
-import { DEFAULT_SPLIT_PERCENT, DEFAULT_CHAT_FONT_SIZE, STORAGE_KEY, EXTENSION_SETTINGS_KEY } from "src/constants";
+import { STORAGE_KEY, EXTENSION_SETTINGS_KEY } from "src/constants";
 import { version } from "../../package.json";
 
 declare const LZString: any;
@@ -95,12 +95,6 @@ export interface ModRule {
 export interface QoCSettings {
     version: string;
     memberNumber?: number;
-    chatResizer: {
-        enabled: boolean;
-        splitPercent: number; // 50 to 80 (graphic view percentage of canvas)
-        showDivider: boolean; // whether to show the in-room drag handle
-        fontSize?: number; // index into CHAT_FONT_SIZES; 3 = the game's own size
-    };
     authority: AuthorityData;
     inspector: {
         enabled: boolean;
@@ -116,8 +110,6 @@ export interface QoCSettings {
     managedRules: Record<number, ModRule[]>;
 }
 
-export const CLIENT_PREFERENCES_KEY = "QOC_CLIENT_PREFERENCES";
-
 export function getAccountStorageKey(memberNumber?: number): string {
     const mn = memberNumber ?? (typeof Player !== "undefined" && typeof Player.MemberNumber === "number" && Player.MemberNumber > 0 ? Player.MemberNumber : undefined);
     return mn ? `${STORAGE_KEY}_${mn}` : STORAGE_KEY;
@@ -125,12 +117,6 @@ export function getAccountStorageKey(memberNumber?: number): string {
 
 const DEFAULT_SETTINGS: QoCSettings = {
     version,
-    chatResizer: {
-        enabled: false,
-        splitPercent: DEFAULT_SPLIT_PERCENT,
-        showDivider: true,
-        fontSize: DEFAULT_CHAT_FONT_SIZE
-    },
     authority: {
         owners: [],
         mistresses: [],
@@ -152,36 +138,6 @@ const DEFAULT_SETTINGS: QoCSettings = {
 
 export let modStorage: QoCSettings = structuredClone(DEFAULT_SETTINGS);
 
-function loadClientPreferences(): void {
-    try {
-        if (typeof localStorage !== "undefined") {
-            const raw = localStorage.getItem(CLIENT_PREFERENCES_KEY);
-            if (raw) {
-                const clientPrefs = JSON.parse(raw);
-                if (clientPrefs && typeof clientPrefs === "object") {
-                    if (clientPrefs.chatResizer && typeof clientPrefs.chatResizer === "object") {
-                        modStorage.chatResizer = {
-                            ...modStorage.chatResizer,
-                            ...clientPrefs.chatResizer
-                        };
-                    }
-                }
-            }
-        }
-    } catch (_) {}
-}
-
-function saveClientPreferences(): void {
-    try {
-        if (typeof localStorage !== "undefined") {
-            const clientPrefs = {
-                chatResizer: modStorage.chatResizer
-            };
-            localStorage.setItem(CLIENT_PREFERENCES_KEY, JSON.stringify(clientPrefs));
-        }
-    } catch (_) {}
-}
-
 /**
  * Loads storage strictly scoped to the currently logged in character.
  * Prevents any crosstalk or data leak between multiple accounts on the same PC.
@@ -194,7 +150,6 @@ export function loadStorage(): void {
     // If player is not logged in yet, load client preferences only and keep clean DEFAULT_SETTINGS
     if (!currentMemberNumber) {
         modStorage = structuredClone(DEFAULT_SETTINGS);
-        loadClientPreferences();
         return;
     }
 
@@ -269,8 +224,8 @@ export function loadStorage(): void {
         modStorage.memberNumber = currentMemberNumber;
     }
 
-    // Apply device-level client preferences (e.g. chat resizer)
-    loadClientPreferences();
+    // The chat resizer's settings moved to Better Chat in 1.3.0; drop them from older saved data
+    delete (modStorage as { chatResizer?: unknown }).chatResizer;
 }
 
 /**
@@ -280,9 +235,6 @@ export function saveStorage(): void {
     const currentMemberNumber = typeof Player !== "undefined" && typeof Player.MemberNumber === "number" && Player.MemberNumber > 0
         ? Player.MemberNumber
         : undefined;
-
-    // Save device-level client preferences
-    saveClientPreferences();
 
     if (!currentMemberNumber) {
         return;
