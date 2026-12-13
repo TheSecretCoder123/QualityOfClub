@@ -4511,6 +4511,11 @@ One of mods you are using is using an old version of SDK. It will work for now b
       }
     }
   }
+  function setChatFontSize(index, persist = true) {
+    modStorage.chatResizer.fontSize = Math.max(0, Math.min(CHAT_FONT_SIZES.length - 1, Math.round(index)));
+    if (persist) saveStorage();
+    applyChatFontSize();
+  }
   var lastLayout = null;
   var MAX_CHARACTER_ROWS = 4;
   function chooseCharacterLayout(count, viewWidth) {
@@ -5112,6 +5117,74 @@ One of mods you are using is using an old version of SDK. It will work for now b
       });
       presetsCard.appendChild(presetsGrid);
       body.appendChild(presetsCard);
+      const fontCard = this.createCardElement("\u{1F524} Chat Text Size", "Size of chat messages and the typing box. Large is the game's own size, and this works whether or not the resizer is on:");
+      const currentFont = getChatFontSize();
+      const fontContainer = document.createElement("div");
+      fontContainer.style.cssText = `
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 14px;
+            padding: 8px 0 0 0;
+        `;
+      const fontSliderColumn = document.createElement("div");
+      fontSliderColumn.style.cssText = `
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        `;
+      const fontSlider = document.createElement("input");
+      fontSlider.type = "range";
+      fontSlider.min = "0";
+      fontSlider.max = `${CHAT_FONT_SIZES.length - 1}`;
+      fontSlider.step = "1";
+      fontSlider.value = `${currentFont}`;
+      fontSlider.style.cssText = `
+            width: 100%;
+            height: 10px;
+            cursor: pointer;
+            accent-color: #2196f3;
+            border-radius: 5px;
+            margin: 0;
+        `;
+      const fontTicks = document.createElement("div");
+      fontTicks.style.cssText = `
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #8fa0b5;
+        `;
+      CHAT_FONT_SIZES.forEach((size, i) => {
+        const tick = document.createElement("span");
+        tick.textContent = size.label.replace(" (game default)", "");
+        tick.style.cssText = `flex: 1; text-align: ${i === 0 ? "left" : i === CHAT_FONT_SIZES.length - 1 ? "right" : "center"};`;
+        fontTicks.appendChild(tick);
+      });
+      const fontLabel = document.createElement("div");
+      fontLabel.style.cssText = `
+            min-width: 240px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #64b5f6;
+            text-align: right;
+            padding-right: 8px;
+        `;
+      fontLabel.textContent = CHAT_FONT_SIZES[currentFont].label;
+      fontSlider.addEventListener("input", () => {
+        const i = Number(fontSlider.value);
+        fontLabel.textContent = CHAT_FONT_SIZES[i].label;
+        setChatFontSize(i, false);
+      });
+      fontSlider.addEventListener("change", () => {
+        setChatFontSize(Number(fontSlider.value));
+      });
+      fontSliderColumn.appendChild(fontSlider);
+      fontSliderColumn.appendChild(fontTicks);
+      fontContainer.appendChild(fontSliderColumn);
+      fontContainer.appendChild(fontLabel);
+      fontCard.appendChild(fontContainer);
+      body.appendChild(fontCard);
       const tip = document.createElement("div");
       tip.style.cssText = `
             font-size: 12px;
