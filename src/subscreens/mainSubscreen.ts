@@ -51,7 +51,7 @@ export class MainSubscreen extends BaseSubscreen {
 
         // Subtitle
         const subtitle = this.createText({
-            text: "Quality-of-Life & Addon Compliance Suite for Bondage Club",
+            text: "Quality-of-Life & Addon Compliance Suite for BC",
             fontSize: 3.2,
             x: 165,
             y: 195,
