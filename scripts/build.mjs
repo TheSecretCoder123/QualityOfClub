@@ -44,7 +44,7 @@ const userScript = `// ==UserScript==
 // @name Quality of Club (TheSecretCoder123 fork)
 // @namespace https://www.bondageprojects.com/
 // @version ${pkg.version}
-// @description Quality of life improvements for Bondage Club
+// @description Quality of life improvements for BC
 // @author Matti
 // @match *://*.bondageeurope.com/*
 // @match *://bondageeurope.com/*
