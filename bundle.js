@@ -4283,6 +4283,13 @@ One of mods you are using is using an old version of SDK. It will work for now b
   var DEFAULT_SPLIT_PERCENT = 50;
   var MIN_SPLIT_PERCENT = 50;
   var MAX_SPLIT_PERCENT = 80;
+  var CHAT_FONT_SIZES = [
+    { label: "Very Small", scale: 0.6 },
+    { label: "Small", scale: 0.72 },
+    { label: "Medium", scale: 0.85 },
+    { label: "Large (game default)", scale: 1 },
+    { label: "Very Large", scale: 1.2 }
+  ];
   var DEFAULT_CHAT_FONT_SIZE = 3;
   var PROFILE_BUTTON_POSITION = [1700, 790, 90, 90];
   var EXTENSION_SETTINGS_KEY = "QOC";
@@ -4487,6 +4494,23 @@ One of mods you are using is using an old version of SDK. It will work for now b
   var dividerElement = null;
   var isDragging = false;
   var ACTIVE_CLASS = "qoc-resizer-active";
+  var FONT_CLASS = "qoc-chat-font";
+  function getChatFontSize() {
+    const i = modStorage.chatResizer.fontSize;
+    return typeof i === "number" && i >= 0 && i < CHAT_FONT_SIZES.length ? Math.round(i) : DEFAULT_CHAT_FONT_SIZE;
+  }
+  function applyChatFontSize() {
+    const scale = CHAT_FONT_SIZES[getChatFontSize()].scale;
+    document.documentElement.style.setProperty("--qoc-chat-font-scale", String(scale));
+    document.body?.classList.toggle(FONT_CLASS, scale !== 1);
+    const chatInput = document.getElementById("InputChat");
+    if (chatInput && typeof ChatRoomInputResize === "function") {
+      try {
+        ChatRoomInputResize(chatInput);
+      } catch (_) {
+      }
+    }
+  }
   var lastLayout = null;
   var MAX_CHARACTER_ROWS = 4;
   function chooseCharacterLayout(count, viewWidth) {
@@ -4568,6 +4592,7 @@ One of mods you are using is using an old version of SDK. It will work for now b
     updateActiveClass();
     updateDividerPosition();
     watchTopMenu();
+    applyChatFontSize();
   }
   function setDividerHidden() {
     if (dividerElement && dividerElement.style.display !== "none") dividerElement.style.display = "none";
@@ -4715,8 +4740,9 @@ One of mods you are using is using an old version of SDK. It will work for now b
             gap: 2px !important;
             padding: 2px !important;
         }
-        body.${ACTIVE_CLASS} #InputChat {
-            font-size: 0.95em;
+        body.${FONT_CLASS} #TextAreaChatLog,
+        body.${FONT_CLASS} #InputChat {
+            font-size: calc(var(--qoc-chat-font-scale, 1) * 1em);
         }
     `;
     document.head.appendChild(styleEl);
