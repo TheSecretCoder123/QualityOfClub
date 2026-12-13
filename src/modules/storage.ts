@@ -155,7 +155,7 @@ export function loadStorage(): void {
 
     let loadedData: Partial<QoCSettings> | null = null;
 
-    // 1. Try loading from Bondage Club server account extension settings (authoritative per-account)
+    // 1. Try loading from the game server account extension settings (authoritative per-account)
     try {
         if (Player.ExtensionSettings && Player.ExtensionSettings[EXTENSION_SETTINGS_KEY]) {
             const rawCompressed = Player.ExtensionSettings[EXTENSION_SETTINGS_KEY];
