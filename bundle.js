@@ -10884,7 +10884,7 @@ You will lose the ability to modify or reclaim this permission yourself \u2014 o
         return;
       }
       const subtitle = this.createText({
-        text: "Quality-of-Life & Addon Compliance Suite for Bondage Club",
+        text: "Quality-of-Life & Addon Compliance Suite for BC",
         fontSize: 3.2,
         x: 165,
         y: 195,
