@@ -51,6 +51,7 @@ Off by default. Turn it on under **Club Settings → Extensions → Quality of C
 - In a chat room, drag the divider between picture and chat to resize, and double-click it to reset to 50/50.
 - Applies to the normal character view. The map view keeps Bondage Club's own split and drag bar.
 - The split is saved per device.
+- **Chat text size:** a five-step slider from Very Small to Very Large scales the chat messages and the typing box. Large is the game's own size. It works whether or not the split resizer is on.
 
 ### Settings
 
