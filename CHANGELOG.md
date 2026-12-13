@@ -2,6 +2,11 @@
 
 Changes in this fork relative to [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub).
 
+## 1.3.0 (December 2026)
+
+### Removed
+- **Chat Window Resizer and chat text size.** These moved to a separate add-on, [Better Chat](https://github.com/TheSecretCoder123/BetterChat), which also adds a whisper panel with a tab for each person. Better Chat picks up the split and text size you set in QoC the first time it runs. QoC no longer touches the chat room at all, and its settings page and overview card point to Better Chat instead. Run both if you want QoC's addon inspector and the chat features.
+
 ## 1.2.0 (December 2026)
 
 ### Added

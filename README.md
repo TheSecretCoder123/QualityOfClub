@@ -2,7 +2,7 @@
 
 A quality-of-life extension for **Bondage Club**, built with TypeScript, `esbuild` and `zois-core`.
 
-> **This is a maintained fork** of [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub), which has had no updates since v1.0.21 (October 2026). It keeps QoC working on current Bondage Club releases (R134 and later) and restores the chat window resizer. Changes are offered back to the original as pull requests. See [CHANGELOG.md](CHANGELOG.md) for what differs.
+> **This is a maintained fork** of [GeneralKakyoin/QualityOfClub](https://github.com/GeneralKakyoin/QualityOfClub), which has had no updates since v1.0.21 (October 2026). It keeps QoC working on current Bondage Club releases (R134 and later). Changes are offered back to the original as pull requests. See [CHANGELOG.md](CHANGELOG.md) for what differs.
 
 ---
 
@@ -42,16 +42,9 @@ Your settings carry over. QoC stores them on your Bondage Club account under `Ex
 - **Consent first:** you choose who may view or change your settings, from owner only to anyone in the room, or nobody.
 - **Server persistence:** settings are saved to your Bondage Club account, so they follow you across browsers and devices.
 
-### Chat Window Resizer
+### Chat window resizer and text size
 
-Off by default. Turn it on under **Club Settings → Extensions → Quality of Club → Chat Window Resizer**.
-
-- Give the room picture 50% to 80% of the screen with a slider or presets (50/50 to 80/20), and the chat panel narrows to match.
-- Characters spread out on a single line across the wider picture and stay clickable across all of it.
-- In a chat room, drag the divider between picture and chat to resize, and double-click it to reset to 50/50.
-- Applies to the normal character view. The map view keeps Bondage Club's own split and drag bar.
-- The split is saved per device.
-- **Chat text size:** a five-step slider from Very Small to Very Large scales the chat messages and the typing box. Large is the game's own size. It works whether or not the split resizer is on.
+These moved to their own add-on, [Better Chat](https://github.com/TheSecretCoder123/BetterChat), in 1.3.0. Better Chat also puts whispers in a separate panel with a tab for each person. It picks up your QoC split and text size the first time it runs.
 
 ### Settings
 
@@ -85,7 +78,6 @@ QualityOfClub/
     ├── constants.ts              # Mod identity and layout constants
     ├── modules/
     │   ├── authority.ts          # Roles and permission checks
-    │   ├── chatResizer.ts        # Chat window resizer
     │   ├── compliance.ts         # Rule evaluation and violation actions
     │   ├── fusamManifest.ts      # Addon catalogue
     │   ├── modDetection.ts       # Loaded addon detection
