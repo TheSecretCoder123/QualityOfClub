@@ -2,7 +2,7 @@
 // @name Quality of Club (TheSecretCoder123 fork)
 // @namespace https://www.bondageprojects.com/
 // @version 1.3.0
-// @description Quality of life improvements for Bondage Club
+// @description Quality of life improvements for BC
 // @author Matti
 // @match *://*.bondageeurope.com/*
 // @match *://bondageeurope.com/*
